@@ -2256,6 +2256,8 @@ pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::gid(&self) -> u
 pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::flow_dissector::FlowDissectorContext
+pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
 impl core::marker::Forget for aya_ebpf::programs::flow_dissector::FlowDissectorContext
 impl core::marker::Freeze for aya_ebpf::programs::flow_dissector::FlowDissectorContext
 impl core::marker::Move for aya_ebpf::programs::flow_dissector::FlowDissectorContext
@@ -2437,6 +2439,10 @@ pub fn aya_ebpf::programs::sk_buff::SkBuffContext::gid(&self) -> u32
 pub fn aya_ebpf::programs::sk_buff::SkBuffContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::sk_buff::SkBuffContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::sk_buff::SkBuffContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::sk_buff::SkBuffContext
+pub fn aya_ebpf::programs::sk_buff::SkBuffContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::sk_buff::SkBuffContext
+pub fn aya_ebpf::programs::sk_buff::SkBuffContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
 impl core::marker::Forget for aya_ebpf::programs::sk_buff::SkBuffContext
 impl core::marker::Freeze for aya_ebpf::programs::sk_buff::SkBuffContext
 impl core::marker::Move for aya_ebpf::programs::sk_buff::SkBuffContext
@@ -2484,6 +2490,10 @@ pub fn aya_ebpf::programs::sk_msg::SkMsgContext::gid(&self) -> u32
 pub fn aya_ebpf::programs::sk_msg::SkMsgContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::sk_msg::SkMsgContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::sk_msg::SkMsgContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::sk_msg::SkMsgContext
+pub fn aya_ebpf::programs::sk_msg::SkMsgContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::sk_msg::SkMsgContext
+pub fn aya_ebpf::programs::sk_msg::SkMsgContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
 impl core::marker::Forget for aya_ebpf::programs::sk_msg::SkMsgContext
 impl core::marker::Freeze for aya_ebpf::programs::sk_msg::SkMsgContext
 impl core::marker::Move for aya_ebpf::programs::sk_msg::SkMsgContext
@@ -2515,6 +2525,8 @@ pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::gid(&self) -> u32
 pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::sk_reuseport::SkReuseportContext
+pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
 impl core::marker::Forget for aya_ebpf::programs::sk_reuseport::SkReuseportContext
 impl core::marker::Freeze for aya_ebpf::programs::sk_reuseport::SkReuseportContext
 impl core::marker::Move for aya_ebpf::programs::sk_reuseport::SkReuseportContext
@@ -2674,6 +2686,10 @@ pub fn aya_ebpf::programs::tc::TcContext::gid(&self) -> u32
 pub fn aya_ebpf::programs::tc::TcContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::tc::TcContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::tc::TcContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::tc::TcContext
+pub fn aya_ebpf::programs::tc::TcContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::tc::TcContext
+pub fn aya_ebpf::programs::tc::TcContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
 impl core::marker::Forget for aya_ebpf::programs::tc::TcContext
 impl core::marker::Freeze for aya_ebpf::programs::tc::TcContext
 impl core::marker::Move for aya_ebpf::programs::tc::TcContext
@@ -2752,6 +2768,10 @@ pub fn aya_ebpf::programs::xdp::XdpContext::gid(&self) -> u32
 pub fn aya_ebpf::programs::xdp::XdpContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::xdp::XdpContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::xdp::XdpContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::xdp::XdpContext
+pub fn aya_ebpf::programs::xdp::XdpContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::xdp::XdpContext
+pub fn aya_ebpf::programs::xdp::XdpContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
 impl core::marker::Forget for aya_ebpf::programs::xdp::XdpContext
 impl core::marker::Freeze for aya_ebpf::programs::xdp::XdpContext
 impl core::marker::Move for aya_ebpf::programs::xdp::XdpContext
@@ -2856,6 +2876,8 @@ pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::gid(&self) -> u
 pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::flow_dissector::FlowDissectorContext
+pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
 impl core::marker::Forget for aya_ebpf::programs::flow_dissector::FlowDissectorContext
 impl core::marker::Freeze for aya_ebpf::programs::flow_dissector::FlowDissectorContext
 impl core::marker::Move for aya_ebpf::programs::flow_dissector::FlowDissectorContext
@@ -2994,6 +3016,10 @@ pub fn aya_ebpf::programs::sk_buff::SkBuffContext::gid(&self) -> u32
 pub fn aya_ebpf::programs::sk_buff::SkBuffContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::sk_buff::SkBuffContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::sk_buff::SkBuffContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::sk_buff::SkBuffContext
+pub fn aya_ebpf::programs::sk_buff::SkBuffContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::sk_buff::SkBuffContext
+pub fn aya_ebpf::programs::sk_buff::SkBuffContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
 impl core::marker::Forget for aya_ebpf::programs::sk_buff::SkBuffContext
 impl core::marker::Freeze for aya_ebpf::programs::sk_buff::SkBuffContext
 impl core::marker::Move for aya_ebpf::programs::sk_buff::SkBuffContext
@@ -3039,6 +3065,10 @@ pub fn aya_ebpf::programs::sk_msg::SkMsgContext::gid(&self) -> u32
 pub fn aya_ebpf::programs::sk_msg::SkMsgContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::sk_msg::SkMsgContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::sk_msg::SkMsgContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::sk_msg::SkMsgContext
+pub fn aya_ebpf::programs::sk_msg::SkMsgContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::sk_msg::SkMsgContext
+pub fn aya_ebpf::programs::sk_msg::SkMsgContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
 impl core::marker::Forget for aya_ebpf::programs::sk_msg::SkMsgContext
 impl core::marker::Freeze for aya_ebpf::programs::sk_msg::SkMsgContext
 impl core::marker::Move for aya_ebpf::programs::sk_msg::SkMsgContext
@@ -3069,6 +3099,8 @@ pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::gid(&self) -> u32
 pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::sk_reuseport::SkReuseportContext
+pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
 impl core::marker::Forget for aya_ebpf::programs::sk_reuseport::SkReuseportContext
 impl core::marker::Freeze for aya_ebpf::programs::sk_reuseport::SkReuseportContext
 impl core::marker::Move for aya_ebpf::programs::sk_reuseport::SkReuseportContext
@@ -3222,6 +3254,10 @@ pub fn aya_ebpf::programs::tc::TcContext::gid(&self) -> u32
 pub fn aya_ebpf::programs::tc::TcContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::tc::TcContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::tc::TcContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::tc::TcContext
+pub fn aya_ebpf::programs::tc::TcContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::tc::TcContext
+pub fn aya_ebpf::programs::tc::TcContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
 impl core::marker::Forget for aya_ebpf::programs::tc::TcContext
 impl core::marker::Freeze for aya_ebpf::programs::tc::TcContext
 impl core::marker::Move for aya_ebpf::programs::tc::TcContext
@@ -3268,6 +3304,10 @@ pub fn aya_ebpf::programs::xdp::XdpContext::gid(&self) -> u32
 pub fn aya_ebpf::programs::xdp::XdpContext::pid(&self) -> u32
 pub fn aya_ebpf::programs::xdp::XdpContext::tgid(&self) -> u32
 pub fn aya_ebpf::programs::xdp::XdpContext::uid(&self) -> u32
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::xdp::XdpContext
+pub fn aya_ebpf::programs::xdp::XdpContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::xdp::XdpContext
+pub fn aya_ebpf::programs::xdp::XdpContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
 impl core::marker::Forget for aya_ebpf::programs::xdp::XdpContext
 impl core::marker::Freeze for aya_ebpf::programs::xdp::XdpContext
 impl core::marker::Move for aya_ebpf::programs::xdp::XdpContext
@@ -3277,6 +3317,30 @@ impl core::marker::Unpin for aya_ebpf::programs::xdp::XdpContext
 impl core::marker::UnsafeUnpin for aya_ebpf::programs::xdp::XdpContext
 impl core::panic::unwind_safe::RefUnwindSafe for aya_ebpf::programs::xdp::XdpContext
 impl core::panic::unwind_safe::UnwindSafe for aya_ebpf::programs::xdp::XdpContext
+pub trait aya_ebpf::programs::DirectPacketAccess
+pub fn aya_ebpf::programs::DirectPacketAccess::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::flow_dissector::FlowDissectorContext
+pub fn aya_ebpf::programs::flow_dissector::FlowDissectorContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::sk_buff::SkBuffContext
+pub fn aya_ebpf::programs::sk_buff::SkBuffContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::sk_msg::SkMsgContext
+pub fn aya_ebpf::programs::sk_msg::SkMsgContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::sk_reuseport::SkReuseportContext
+pub fn aya_ebpf::programs::sk_reuseport::SkReuseportContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::tc::TcContext
+pub fn aya_ebpf::programs::tc::TcContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+impl aya_ebpf::programs::DirectPacketAccess for aya_ebpf::programs::xdp::XdpContext
+pub fn aya_ebpf::programs::xdp::XdpContext::packet(&self, core::ops::range::Range<usize>) -> core::option::Option<&[u8]>
+pub trait aya_ebpf::programs::DirectPacketAccessMut: aya_ebpf::programs::DirectPacketAccess
+pub fn aya_ebpf::programs::DirectPacketAccessMut::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::sk_buff::SkBuffContext
+pub fn aya_ebpf::programs::sk_buff::SkBuffContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::sk_msg::SkMsgContext
+pub fn aya_ebpf::programs::sk_msg::SkMsgContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::tc::TcContext
+pub fn aya_ebpf::programs::tc::TcContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
+impl aya_ebpf::programs::DirectPacketAccessMut for aya_ebpf::programs::xdp::XdpContext
+pub fn aya_ebpf::programs::xdp::XdpContext::packet_mut(&mut self, core::ops::range::Range<usize>) -> core::option::Option<&mut [u8]>
 pub macro aya_ebpf::bpf_printk!
 #[repr(transparent)] pub struct aya_ebpf::Global<T>
 impl<T> aya_ebpf::Global<T> where T: core::marker::Copy
