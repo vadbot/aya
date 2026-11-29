@@ -47,6 +47,10 @@ tokio = { workspace = true, features = [
 ] }
 xdpilone = { workspace = true }
 
+[target.'cfg(target_endian = "little")'.dev-dependencies]
+network-types = { workspace = true, features = ["wincode"] }
+wincode = { workspace = true }
+
 [build-dependencies]
 anyhow = { workspace = true }
 aya-build = { path = "../../aya-build" }

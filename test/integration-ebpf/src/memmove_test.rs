@@ -1,13 +1,13 @@
 #![no_std]
 #![no_main]
 
-use core::{mem, ptr};
+use core::mem;
 
 use aya_ebpf::{
     bindings::{BPF_F_NO_PREALLOC, xdp_action},
     macros::{map, xdp},
     maps::HashMap,
-    programs::XdpContext,
+    programs::{DirectPacketAccess as _, DirectPacketAccessMut as _, XdpContext},
 };
 #[cfg(not(test))]
 extern crate ebpf_panic;
@@ -15,19 +15,6 @@ use network_types::{
     eth::{EthHdr, EtherType},
     ip::Ipv6Hdr,
 };
-
-#[inline(always)]
-fn ptr_at<T>(ctx: &XdpContext, offset: usize) -> Result<*const T, ()> {
-    let start = ctx.data();
-    let end = ctx.data_end();
-    let len = size_of::<T>();
-
-    if start + offset + len > end {
-        return Err(());
-    }
-
-    Ok(ptr::with_exposed_provenance(start + offset))
-}
 
 struct Value {
     pub orig_ip: [u8; 16],
@@ -41,16 +28,17 @@ fn do_dnat(ctx: XdpContext) -> u32 {
     try_do_dnat(ctx).unwrap_or(xdp_action::XDP_DROP)
 }
 
-fn try_do_dnat(ctx: XdpContext) -> Result<u32, ()> {
+fn try_do_dnat(mut ctx: XdpContext) -> Result<u32, ()> {
     let index = 0;
     if let Some(nat) = unsafe { RULES.get(&index) } {
-        let hproto: *const EtherType = ptr_at(&ctx, mem::offset_of!(EthHdr, ether_type))?;
-        match unsafe { *hproto } {
-            EtherType::Ipv6 => {
-                let ip_hdr: *const Ipv6Hdr = ptr_at(&ctx, EthHdr::LEN)?;
-                unsafe { (*ip_hdr.cast_mut()).dst_addr = nat.orig_ip }
-            }
-            _ => return Ok(xdp_action::XDP_PASS),
+        let offset = mem::offset_of!(EthHdr, ether_type);
+        let hproto = ctx.packet(offset..offset + size_of::<u16>()).ok_or(())?;
+        if u16::from_ne_bytes(hproto.try_into().map_err(|_| ())?) == u16::from(EtherType::Ipv6) {
+            let ip_hdr = ctx
+                .packet_mut(EthHdr::LEN..EthHdr::LEN + Ipv6Hdr::LEN)
+                .ok_or(())?;
+            let offset = mem::offset_of!(Ipv6Hdr, dst_addr);
+            ip_hdr[offset..offset + nat.orig_ip.len()].copy_from_slice(&nat.orig_ip);
         }
     }
     Ok(xdp_action::XDP_PASS)

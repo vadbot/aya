@@ -75,6 +75,7 @@ bpf_file!(
     MULTIMAP => "multimap",
     NAME_TEST => "name-test",
     PASS => "pass",
+    PACKET => "packet",
     PER_CPU_ARRAY => "per-cpu-array",
     PERF_EVENT_ARRAY => "perf-event-array",
     PERF_EVENT_BYTE_ARRAY => "perf-event-byte-array",

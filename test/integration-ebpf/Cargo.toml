@@ -20,6 +20,12 @@ ebpf-panic = { path = "../../ebpf-panic" }
 integration-common = { path = "../integration-common" }
 network-types = { workspace = true }
 
+# network-types 0.2.0 asserts zero-copy layouts using wincode's default
+# little-endian configuration, which does not compile on big-endian targets.
+[target.'cfg(target_endian = "little")'.dependencies]
+network-types = { workspace = true, features = ["wincode"] }
+wincode = { workspace = true }
+
 [build-dependencies]
 which = { workspace = true, features = ["real-sys"] }
 xtask = { path = "../../xtask" }
@@ -95,6 +101,10 @@ path = "src/name_test.rs"
 [[bin]]
 name = "pass"
 path = "src/pass.rs"
+
+[[bin]]
+name = "packet"
+path = "src/packet.rs"
 
 [[bin]]
 name = "per-cpu-array"
