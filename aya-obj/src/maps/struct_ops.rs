@@ -183,7 +183,16 @@ fn scalar_types_match(
     let local_type = local.type_by_id(local.resolve_type(local_id)?)?;
     let target_type = target.type_by_id(target.resolve_type(target_id)?)?;
     Ok(match (local_type, target_type) {
-        (BtfType::Int(l), BtfType::Int(t)) => l.size == t.size && l.data == t.data,
+        // Compare only the layout-relevant fields of an INT. The raw `data`
+        // word also packs the bitfield bit offset and an encoding hint
+        // (signed/unsigned/char/bool), which compilers and the kernel BTF do
+        // not always agree on for the same scalar: clang marks `char` as
+        // signed while the kernel marks it as having no encoding. Neither
+        // affects a whole-member byte copy, so require only the same size and
+        // that neither INT is a bitfield (a nonzero offset marks one).
+        (BtfType::Int(l), BtfType::Int(t)) => {
+            l.size == t.size && l.offset() == 0 && t.offset() == 0
+        }
         (BtfType::Enum(l), BtfType::Enum(t)) => l.size == t.size && l.is_signed() == t.is_signed(),
         (BtfType::Enum64(l), BtfType::Enum64(t)) => {
             l.size == t.size && l.is_signed() == t.is_signed()
@@ -414,29 +423,116 @@ mod tests {
     }
 
     #[test]
-    fn rejects_scalar_size_or_encoding_changes() {
-        for target_members in [
+    fn rejects_scalar_size_changes() {
+        // Only the member size is layout-relevant for a scalar copy; a size
+        // change means the byte counts differ and the copy would be wrong.
+        let (map, kernel) = fixture(
             &[
                 ("unused", CALLBACK, 0),
                 ("init", CALLBACK, 8),
                 ("flags", U32, 16),
                 ("name", NAME, 24),
             ],
+            WRAPPER_MEMBERS,
+            DATA,
+            RELOCATIONS,
+        );
+        assert!(
+            map.relocate(&kernel, TARGET, WRAPPER)
+                .unwrap_err()
+                .to_string()
+                .contains("incompatible")
+        );
+    }
+
+    #[test]
+    fn accepts_scalar_encoding_differences() {
+        // Clang marks `char` as signed while the kernel BTF marks it as having
+        // no encoding, and signedness does not affect a whole-member byte copy,
+        // so a same-size INT whose encoding hint differs must still relocate.
+        let (map, kernel) = fixture(
             &[
                 ("unused", CALLBACK, 0),
                 ("init", CALLBACK, 8),
                 ("flags", I64, 16),
                 ("name", NAME, 24),
             ],
-        ] {
-            let (map, kernel) = fixture(target_members, WRAPPER_MEMBERS, DATA, RELOCATIONS);
-            assert!(
-                map.relocate(&kernel, TARGET, WRAPPER)
-                    .unwrap_err()
-                    .to_string()
-                    .contains("incompatible")
-            );
-        }
+            WRAPPER_MEMBERS,
+            DATA,
+            RELOCATIONS,
+        );
+        // U64 (local, no encoding) vs I64 (kernel, signed) differ only in the
+        // encoding hint and share a size, so the initializer is accepted.
+        map.relocate(&kernel, TARGET, WRAPPER).unwrap();
+    }
+
+    #[test]
+    fn accepts_char_member_whose_encoding_differs_between_btfs() {
+        // Reproduces the sched_ext `name` case: the local object's `char`
+        // element carries clang's `Signed` encoding while the kernel BTF marks
+        // the same `char` as having no encoding. The two INTs differ only in
+        // the encoding hint packed into the `data` word, so relocation must
+        // accept them. Build the kernel-side element as `Int(None)` and point
+        // the target `name` array at it.
+        let (map, mut kernel) = fixture(TARGET_MEMBERS, WRAPPER_MEMBERS, DATA, RELOCATIONS);
+        // The fixture's local `name` is a 16-element `char` array; mirror that
+        // shape on the kernel side but with an unencoded 1-byte element, as
+        // kernel BTF describes `char`.
+        let kernel_char = kernel.add_type(BtfType::Int(Int::new(0, 1, IntEncoding::None, 0)));
+        let kernel_array = kernel.add_type(BtfType::Array(Array::new(0, kernel_char, U64, 16)));
+        let target = match kernel.type_by_id(TARGET).unwrap() {
+            BtfType::Struct(target) => target.clone(),
+            other => panic!("expected struct, got {other:?}"),
+        };
+        let members = target
+            .members
+            .iter()
+            .map(|member| {
+                if kernel.string_at(member.name_offset).unwrap() == "name" {
+                    BtfMember {
+                        btf_type: kernel_array,
+                        ..member.clone()
+                    }
+                } else {
+                    member.clone()
+                }
+            })
+            .collect();
+        let target_id = kernel.add_type(BtfType::Struct(Struct::new(
+            target.name_offset,
+            members,
+            target.size,
+        )));
+        let wrapper = match kernel.type_by_id(WRAPPER).unwrap() {
+            BtfType::Struct(wrapper) => wrapper.clone(),
+            other => panic!("expected struct, got {other:?}"),
+        };
+        let members = wrapper
+            .members
+            .iter()
+            .map(|member| {
+                if kernel.string_at(member.name_offset).unwrap() == "data" {
+                    BtfMember {
+                        btf_type: target_id,
+                        ..member.clone()
+                    }
+                } else {
+                    member.clone()
+                }
+            })
+            .collect();
+        let wrapper_id = kernel.add_type(BtfType::Struct(Struct::new(
+            wrapper.name_offset,
+            members,
+            wrapper.size,
+        )));
+
+        let value = map.relocate(&kernel, target_id, wrapper_id).unwrap();
+        let expected: Vec<_> = [0; 32]
+            .into_iter()
+            .chain(DATA[..24].iter().copied())
+            .collect();
+        assert_eq!(value.data, expected);
     }
 
     #[test]
